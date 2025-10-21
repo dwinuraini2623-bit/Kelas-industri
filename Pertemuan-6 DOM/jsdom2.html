@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="judul">Ayo ubah warna!</h1>
+    <button onclick="ubahWarna()">Klik untuk mengubah text</button>
+
+    <script>
+        function ubahWarna(){
+            const coba = document.getElementById("judul");
+            coba.textContent = "Text ini berubah lewat DOM";
+            coba.style.color = "red";
+            coba.style.fontSize = "32px";
+        }
+    </script>
+</body>
+</html>

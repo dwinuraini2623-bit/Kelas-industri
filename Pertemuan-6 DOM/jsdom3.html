@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulasi DOM 1</title>
+</head>
+<body>
+    <h2>Daftar Buku : </h2>
+    <ul id="list">
+        <li>Buku Bahasa Indonesia</li>
+        <li>Buku Bahasa Inggris</li>
+        <li>Buku Bahasa Arab</li>
+    </ul>
+    <button onclick="tambahBuku()">Tambah!</button>
+
+    <script>
+        function tambahBuku (){
+            const nextBuku = document.createElement("li");
+            //createelement buat nambahin atau manggil tag mana yg mau ditambah.
+            nextBuku.textContent = "Buku Matematika";
+            //nextBuku buat nambahin tag baru.
+            document.getElementById("list").appendChild(nextBuku);
+            //appendchild itu bikin apa yg kita tambah(tag baru) itu ada di akhir.
+        }
+    </script>
+</body>
+</html>

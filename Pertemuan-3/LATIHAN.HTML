@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Output Angkot - Latihan 1</title>
+</head>
+<body>
+    <h1>Latihan 1 - Pengulangan</h1>
+  <script>
+    var jumlahAngkot = 15;
+    //anggap ini total batas jumlah yg mau di loop.
+
+    for (var noAngkot = 1; noAngkot <= jumlahAngkot; noAngkot++) {
+        // disni adalah perulangan (loop) for yg akan menjalankan kode di dlm sebanyak 15 kali. noAngkot dimulai dari 1, trs bertambah 1 setiap kali perulangan sampe angka 15.
+        // Jadi kode dlam loop akan dijalankan untuk noAngkot = 1, trs noAngkot = 2, dan seterusnya smpe noAngkot = 15.
+      if (noAngkot <= 5) {
+        //pakai document write karena mau nampilin output di web.
+        //kalau pake console log hanya tampil di console, bukan di web nya.
+        document.write('Angkot no ' + noAngkot + ' tersedia<br>');
+      } else if (noAngkot === 6 || noAngkot === 9) {
+        //kondisi lain ktika 6 dan 9, mereka ga tersedia tp lgi service, pake === dan ||.
+        document.write('Angkot no ' + noAngkot + ' sedang service<br>');
+      } else {
+        document.write('Angkot no ' + noAngkot + ' tidak tersedia<br>');
+        // klo kedua kondisi di atas ga terpenuhi, berarti angkot trsbt masuk kategori tidak tersedia (rusak).
+        // Contoh: angkot nomor 7, 8, 10, 11, 12, 13, 14, 15 kita dianggap rusak dan ditampilkan "tidak tersedia".
+      }
+    }
+  </script>
+</body>
+</html>

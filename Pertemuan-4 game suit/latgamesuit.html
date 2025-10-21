@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game suit sederhana</title>
+</head>
+<body>
+    <div class="card">
+        
+        <h2>Game suit</h2>
+        <label for="playerChoiche"> Pilih : </label>
+        <select id="playerChoiche">
+            <option value="gunting ">Gunting</option>
+            <option value="batu ">Batu</option>
+            <option value="kertas ">Kertas</option>
+        </select>
+        <button onclick="playGame()">Mainkan!</button>
+        <div class="result" id="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        const choice = ['gunting', 'batu', 'kertas'];
+
+        function playGame (){
+            const playerChoiche = document.getElementById("playerChoiche").value;
+            const computerChoice = choice[Math.floor(Math.random() * choice.length)];
+            let result = '';
+            
+            if(playerChoiche === computerChoice){
+                result = "Seri! kamu dan komputer memilih " + playerChoiche + '.';
+            }else if (
+                (playerChoiche === "batu " && computerChoice === "gunting") ||
+                (playerChoiche === "kertas " && computerChoice === "batu") ||
+                (playerChoiche === "gunting " && computerChoice === "kertas")
+            ){
+                result = "Kamu Menang! " + playerChoiche + "mengalahkan " + computerChoice + ".";
+            }else{
+                result = "Kamu Kalah! " + playerChoiche + "mengalahkan " + computerChoice + ".";
+            }
+            const resultDiv = document.getElementById("result");
+            resultDiv.textContent = result;
+            resultDiv.style.display = "block";
+        }
+    </script>
+</body>
+</html>

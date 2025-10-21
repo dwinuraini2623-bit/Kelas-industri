@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan 2 - Kalkulator Digital</title>
+</head>
+<body>
+    <p>Masukkan angka, lalu pilih operasi</p>
+    
+    <input type="text" id="var1" class="form-control" placeholder="Angka pertama">
+    <input type="text" id="var2" class="form-control" placeholder="Angka kedua"><br><br>
+
+    <button onclick="hitung('+')">+</button>
+    <button onclick="hitung('-')">-</button>
+    <button onclick="hitung('*')">*</button>
+    <button onclick="hitung('/')">/</button>
+
+    <p id="Hasil"></p>
+
+    <script>
+        function hitung(operator) {
+            //parseFloat untuk mengubah (mengonversi) sebuah nilai bertipe string menjadi angka desimal (floating point number)
+            let a = parseFloat(document.getElementById("var1").value);
+            let b = parseFloat(document.getElementById("var2").value);
+            let hasil;
+
+            //isNaN(value) adalah mengembalikan true jika value bukan angka yang valid (NaN).
+            //Tapi kalau value adalah angka/bisa dikonversi menjadi angka, maka akan mengembalikan false.
+            if (isNaN(a) || isNaN(b)) {
+                document.getElementById("Hasil").innerHTML = "Masukkan angka yang valid!";
+                return;
+            }
+
+            switch(operator) {
+                //Pakai case untuk kondisi sebuah struktur switch(berubah).
+                case '+':
+                    hasil = a + b;
+                    break;
+                case '-':
+                    hasil = a - b;
+                    break;
+                case '*':
+                    hasil = a * b;
+                    break;
+                case '/':
+                    if (b === 0) {
+                    //"===" itu membandingkan dua tipe data maupun nilainya secara ketat.
+                    //Artinya..kedua nilai harus sama tipe dan sama nilainya supaya hasilnya true.
+                        document.getElementById("Hasil").innerHTML = "Tidak bisa dibagi dengan nol!";
+                        return;
+                    }
+                    hasil = a / b;
+                    break;
+                default:
+                    hasil = "Operator tidak dikenal";
+            }
+
+            document.getElementById("Hasil").innerHTML = "Hasil: " + hasil;
+        }
+    </script>
+</body>
+</html>

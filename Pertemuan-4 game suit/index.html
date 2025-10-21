@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Program Pembelian Produk</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f2f2f2;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: inline-block;
+            width: 150px;
+        }
+
+        input, select {
+            padding: 5px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        .status-proses {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-bayar {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Program Pembelian Produk</h1>
+
+    <div class="form-group">
+        <label>Nama Barang:</label>
+        <input type="text" id="namaBarang">
+    </div>
+
+    <div class="form-group">
+        <label>Kode Barang:</label>
+        <input type="text" id="kodeBarang">
+    </div>
+
+    <div class="form-group">
+        <label>Kategori:</label>
+        <input type="text" id="kategori">
+    </div>
+
+    <div class="form-group">
+        <label>Harga Barang (Rp):</label>
+        <input type="number" id="hargaBarang">
+    </div>
+
+    <div class="form-group">
+        <label>Jumlah Barang:</label>
+        <input type="number" id="jumlahBarang">
+    </div>
+
+    <div class="form-group">
+        <label>Status:</label>
+        <select id="status">
+            <option value="proses">Proses</option>
+            <option value="sudah bayar">Sudah Bayar</option>
+        </select>
+    </div>
+
+    <button onclick="hitungPembelian()">Hitung</button>
+
+    <div id="output" class="result"></div>
+
+    <script>
+        function hitungPembelian() {
+            let nama = document.getElementById("namaBarang").value;
+            let kode = document.getElementById("kodeBarang").value;
+            let kategori = document.getElementById("kategori").value;
+            let harga = parseInt(document.getElementById("hargaBarang").value);
+            let jumlah = parseInt(document.getElementById("jumlahBarang").value);
+            let status = document.getElementById("status").value;
+
+            let diskon = 0;
+            if (harga >= 10000000) {
+                diskon = 500000 * jumlah;
+            }
+
+            let totalHarga = (harga * jumlah) - diskon;
+
+            let statusClass = status === "proses" ? "status-proses" : "status-bayar";
+
+            document.getElementById("output").innerHTML = `
+                <h3>Hasil Perhitungan:</h3>
+                <p><strong>Nama Barang:</strong> ${nama}</p>
+                <p><strong>Kode Barang:</strong> ${kode}</p>
+                <p><strong>Kategori:</strong> ${kategori}</p>
+                <p><strong>Harga Barang:</strong> Rp ${harga.toLocaleString()}</p>
+                <p><strong>Jumlah Barang:</strong> ${jumlah}</p>
+                <p><strong>Diskon:</strong> Rp ${diskon.toLocaleString()}</p>
+                <p><strong>Harga Setelah Diskon:</strong> Rp ${totalHarga.toLocaleString()}</p>
+                <p><strong>Status:</strong> <span class="${statusClass}">${status}</span></p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

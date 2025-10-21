@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Logika </title>
+</head>
+<body>
+    <script>
+        // && || 
+        // (AND)"&&" UNTUK DUA NILAI SAMA-SAMA TRUE, HASILNYA JADI TRUE. KALAU SALAH SATU FALSE, HASILNYA FALSE
+        // (OR) "||" UNTUK DUA NILAI YANG SALAH SATU TRUE JADI TRUE, NGGAK KAYAK &&
+        
+        nilaiHarian = 80
+        nilaiUTS = 85
+        nilaiUAS = 90
+        nilaiAkhir = (nilaiHarian + nilaiUTS + nilaiUAS) / 3 //hasilnya 85
+        kkm = 85
+
+        var Hasil3 = (nilaiAkhir >= kkm) ? "Lulus" : "Tidak Lulus"; //ini lulus, karena ">=" ada sama dengan walau nilaiakhir dan kkm nilainya pas/sama.
+        var Hasil3 = (nilaiAkhir > kkm) ? "Lulus" : "Tidak Lulus"; 
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Angkot</title>
+</head>
+<body>
+    <h1>Status Angkot</h1>
+
+    <script>
+        var jumlahAngkot = 15;
+        var angkotAktif = 0;
+        
+        for (var noAngkot = 1; noAngkot <= jumlahAngkot; noAngkot++) {
+            if (noAngkot <= 5) {
+                document.write('Angkot no ' + noAngkot + ' tersedia <br>');
+                //Tag br digunakan kalau ingin memisahkan teks ke baris berikutnya tanpa memulai elemen HTML baru seperti <p>
+            } else if (noAngkot === 6 || noAngkot === 8) {
+                //6 dan 8 keduanya number (integer), jadi "===" cocok, bandingin dua nilai yang tipenya sama
+                document.write('Angkot no ' + noAngkot + ' lagi service <br>');
+            } else {
+                document.write('Angkot no ' + noAngkot + ' ? <br>');
+                //kenapa pakai document.write? Kenapa ga pakai console? Karna.. biar outputnya tampil di laman html, bukan di laman console.
+            }
+        }
+    </script>
+</body>
+</html>

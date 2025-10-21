@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori Bilangan</title>
+</head>
+<body>
+    <h1>Daftar Kategori Bilangan</h1>
+
+    <div id="output"></div> <!-- Tempat untuk menampilkan hasil -->
+
+    <script>
+        var jumlahAngkot = 20;
+        var hasil = ''; // Menyimpan semua hasil dalam satu string
+
+        for (var noAngkot = 1; noAngkot <= jumlahAngkot; noAngkot++) {
+            //var noAngkot = 1; noAngkot <= jumlahAngkot; noAngkot++ adalah perulangan dari angka 1 sampai 20.
+            if (noAngkot % 2 === 0) {
+                //i % 2 === 0: untuk mengecek apakah angka genap. 
+                hasil += 'Bilangan ' + noAngkot + ' adalah <strong>Genap</strong><br>';
+            } else {
+                //Sisanya dianggap ganjil (else).
+                hasil += 'Bilangan ' + noAngkot + ' adalah <strong>Ganjil</strong><br>';
+            }
+        }
+
+        // Tampilkan hasil ke dalam elemen <div id="output">
+        document.getElementById('output').innerHTML = hasil;
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Pembelian Produk</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f7f7f7;
+        }
+        h2 {
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background: #eef;
+        }
+        .status-proses {
+            color: orange;
+            font-weight: bold;
+        }
+        .status-bayar {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Program Pembelian Produk</h2>
+    <div class="container">
+        <label>Nama Barang:</label>
+        <input type="text" id="namaBarang" placeholder="Masukkan nama barang">
+
+        <label>Kode Barang:</label>
+        <input type="text" id="kodeBarang" placeholder="Masukkan kode barang">
+
+        <label>Harga Barang:</label>
+        <input type="number" id="hargaBarang" placeholder="Masukkan harga barang">
+
+        <label>Jumlah Barang:</label>
+        <input type="number" id="jumlahBarang" placeholder="Masukkan jumlah barang">
+
+        <label>Status:</label>
+        <select id="status">
+            <option value="proses">Proses</option>
+            <option value="sudah bayar">Sudah Bayar</option>
+        </select>
+
+        <button onclick="hitungPembelian()">Hitung Pembelian</button>
+
+        <div class="output" id="hasil"></div>
+    </div>
+
+    <script>
+        function hitungPembelian() {
+            let nama = document.getElementById("namaBarang").value;
+            let kode = document.getElementById("kodeBarang").value;
+            let harga = parseInt(document.getElementById("hargaBarang").value);
+            let jumlah = parseInt(document.getElementById("jumlahBarang").value);
+            let status = document.getElementById("status").value;
+
+            let diskon = 0;
+
+            // Perkondisian: Diskon jika harga >= 10 juta
+            if (harga >= 10000000) {
+                diskon = 500000 * jumlah;
+            }
+
+            let totalSetelahDiskon = (harga * jumlah) - diskon;
+
+            // Warna status
+            let statusClass = (status === "proses") ? "status-proses" : "status-bayar";
+
+            document.getElementById("hasil").innerHTML = `
+                <p><strong>Nama Barang:</strong> ${nama}</p>
+                <p><strong>Kode Barang:</strong> ${kode}</p>
+                <p><strong>Harga Barang:</strong> Rp ${harga.toLocaleString()}</p>
+                <p><strong>Jumlah Barang:</strong> ${jumlah}</p>
+                <p><strong>Diskon:</strong> Rp ${diskon.toLocaleString()}</p>
+                <p><strong>Harga Setelah Diskon:</strong> Rp ${totalSetelahDiskon.toLocaleString()}</p>
+                <p><strong>Status:</strong> <span class="${statusClass}">${status}</span></p>
+            `;
+        }
+    </script>
+</body>
+</html>

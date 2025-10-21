@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do List - Project Individu Industri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #560bad;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+            color: var(--dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .input-group button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-item.completed {
+            border-left-color: var(--success);
+            opacity: 0.8;
+        }
+        
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+        
+        .task-text {
+            flex: 1;
+            margin: 0 1rem;
+            word-break: break-word;
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .task-btn {
+            background: none;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .complete-btn {
+            color: var(--success);
+            background-color: rgba(76, 201, 240, 0.1);
+        }
+        
+        .complete-btn:hover {
+            background-color: rgba(76, 201, 240, 0.2);
+        }
+        
+        .delete-btn {
+            color: var(--danger);
+            background-color: rgba(247, 37, 133, 0.1);
+        }
+        
+        .delete-btn:hover {
+            background-color: rgba(247, 37, 133, 0.2);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: #dee2e6;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .input-group button {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!--dalam div sampai selesai adalah nilai dari si container-->
+        <!--Container untuk membungkus kode-kode-->
+        <h2>Tugas Harian Saya</h2>
+        <div class="input-group">
+            <input type="text" id="taskInput" class="form-control" placeholder="Ketik tugas Anda..." autofocus>
+            <button id="addTaskBtn"><i class="fas fa-plus"></i> Tambah</button>
+        </div>
+        
+        <ul id="taskList" class="task-list">
+            <!-- ul disini buat menampilkan popup ketika input masih kosong tapi udah mau di add-->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-tasks"></i>
+                <p>Tidak ada tugas saat ini. Tambahkan tugas baru!</p>
+            </div>
+        </ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            //addEventListener untuk membuat event click, change, dll
+            const taskInput = document.getElementById('taskInput');
+            const addTaskBtn = document.getElementById('addTaskBtn');
+            const taskList = document.getElementById('taskList');
+            const emptyState = document.getElementById('emptyState');
+            
+            // loading tugas dari localStorage jika berhasil
+            let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            
+            // Render existing tasks
+            renderTasks();
+            
+            // menambah tugas ketika button di klik
+            addTaskBtn.addEventListener('click', addTask);
+            
+            // Add task when Enter key is pressed
+            taskInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTask();
+                }
+            });
+            
+            function addTask() {
+                const taskText = taskInput.value.trim();
+                
+                if (taskText === '') {
+                    alert('Tugas tidak boleh kosong');
+                    return;
+                }
+                
+                // Add new task to array
+                tasks.push({
+                    id: Date.now(),
+                    text: taskText,
+                    completed: false
+                });
+                
+                // Save to localStorage
+                //localstorage adalah tempat penyimpanan peramban website
+                saveTasks();
+                
+                // Render tasks
+                renderTasks();
+                
+                // Clear input
+                taskInput.value = '';
+                taskInput.focus();
+            }
+            
+            function renderTasks() {
+                if (tasks.length === 0) {
+                    emptyState.style.display = 'block';
+                    taskList.innerHTML = '';
+                    return;
+                }
+                
+                emptyState.style.display = 'none';
+                
+                // Clear task list
+                taskList.innerHTML = '';
+                
+                // Add each task to the list
+                tasks.forEach(task => {
+                    const taskItem = document.createElement('li');
+                    taskItem.className = `task-item ${task.completed ? 'completed' : ''}`;
+                    taskItem.dataset.id = task.id;
+                    
+                    taskItem.innerHTML = `
+                        <span class="task-text">${task.text}</span>
+                        <div class="task-actions">
+                            <button class="task-btn complete-btn" title="Tandai sebagai selesai">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="task-btn delete-btn" title="Hapus tugas">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    taskList.appendChild(taskItem);
+                });
+                
+                // Add event listeners to buttons
+                document.querySelectorAll('.complete-btn').forEach(btn => {
+                    btn.addEventListener('click', toggleComplete);
+                });
+                
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', deleteTask);
+                });
+            }
+            
+            function toggleComplete(e) {
+                const taskItem = e.target.closest('.task-item');
+                const taskId = parseInt(taskItem.dataset.id);
+                
+                // Find task in array
+                const taskIndex = tasks.findIndex(task => task.id === taskId);
+                
+                if (taskIndex !== -1) {
+                    // Toggle completed status
+                    tasks[taskIndex].completed = !tasks[taskIndex].completed;
+                    
+                    // Save to localStorage
+                    saveTasks();
+                    
+                    // Re-render tasks
+                    renderTasks();
+                }
+            }
+            
+            function deleteTask(e) {
+                const taskItem = e.target.closest('.task-item');
+                const taskId = parseInt(taskItem.dataset.id);
+                
+                // Remove task from array
+                tasks = tasks.filter(task => task.id !== taskId);
+                
+                // Save to localStorage
+                saveTasks();
+                
+                // Re-render tasks
+                renderTasks();
+            }
+            
+            function saveTasks() {
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+            }
+        });
+    </script>
+</body>
+</html>

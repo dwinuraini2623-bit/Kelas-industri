@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan 1 Pertemuan 2 - Cek Kategori Nilai</title>
+</head>
+<body>
+    <h2>Hasil Cek Kategori Nilai (Tanpa If / Ternary)</h2>
+    <div id="output"></div>
+
+    <script>
+        // Nilai siswa
+        let tugas = 88;
+        let proyek = 78;
+        let uts = 84;
+        let uas = 90;
+
+        //Persenan tiap tugasnya :
+        //Tugas = 30%
+        //Proyek = 20%
+        //UTS = 25%
+        //UAS = 25%
+
+        // Bobotnya dikali sama persen. setiap persen diubah desimal
+        let nilaiAkhir = (tugas * 0.30) + (proyek * 0.20) + (uts * 0.25) + (uas * 0.25);
+
+        // Cek kategori menggunakan ekspresi logika langsung (boolean)
+        let sangatBaik = nilaiAkhir >= 90;
+        let baik = nilaiAkhir >= 80 && nilaiAkhir < 90;
+        let cukup = nilaiAkhir >= 70 && nilaiAkhir < 80;
+        let kurang = nilaiAkhir < 70;
+
+        // Hasil
+        document.getElementById("output").innerHTML = `
+            <p>Nilai Akhir: <b>${nilaiAkhir.toFixed(2)}</b></p>
+            <p>Sangat Baik (>=90): ${sangatBaik}</p>
+            <p>Baik (80 - 89): ${baik}</p>
+            <p>Cukup (70 - 79): ${cukup}</p>
+            <p>Kurang dari Cukup (<70): ${kurang}</p>
+        `;
+    </script>
+</body>
+</html>

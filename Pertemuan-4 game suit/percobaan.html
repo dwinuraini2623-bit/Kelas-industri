@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Modern E-Commerce Purchase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .form-container {
+            padding: 40px;
+            flex: 1;
+            background: white;
+        }
+
+        .illustration {
+            flex: 1;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .illustration img {
+            max-width: 100%;
+            height: auto;
+            z-index: 2;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .illustration::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -50px;
+            right: -50px;
+        }
+
+        .illustration::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -30px;
+            left: -30px;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--primary-light);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            background-color: white;
+        }
+
+        button {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            transform: scale(0.95);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .result.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .result h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .result h3 i {
+            margin-right: 10px;
+        }
+
+        .result p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .result p strong {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .result p span {
+            text-align: right;
+        }
+
+        .status-proses {
+            color: var(--warning);
+            font-weight: 600;
+            background: rgba(247, 37, 133, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .status-bayar {
+            color: var(--success);
+            font-weight: 600;
+            background: rgba(76, 201, 240, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .price-highlight {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            color: var(--primary-light);
+            cursor: pointer;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 1;
+            }
+            20% {
+                transform: scale(25, 25);
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(40, 40);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .illustration {
+                display: none;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Input validation styling */
+        input:invalid {
+            border-color: #ff6b6b;
+        }
+
+        input:valid {
+            border-color: #51cf66;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h1><i class="fas fa-shopping-cart"></i> Checkout Produk</h1>
+            
+            <div class="form-group">
+                <label for="namaBarang">Nama Barang</label>
+                <input type="text" id="namaBarang" placeholder="Masukkan nama produk" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="kodeBarang">Kode Barang <span class="tooltip"><i class="fas fa-info-circle"></i>
+                    <span class="tooltiptext">Kode unik untuk identifikasi produk</span>
+                </span></label>
+                <input type="text" id="kodeBarang" placeholder="Contoh: PRD-001" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="kategori">Kategori</label>
+                <select id="kategori" required>
+                    <option value="" disabled selected>Pilih kategori</option>
+                    <option value="Elektronik">Elektronik</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Makanan">Makanan</option>
+                    <option value="Perabotan">Perabotan</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="hargaBarang">Harga Barang (Rp)</label>
+                <input type="number" id="hargaBarang" min="0" placeholder="Masukkan harga" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="jumlahBarang">Jumlah Barang</label>
+                <input type="number" id="jumlahBarang" min="1" value="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="status">Status Pembayaran</label>
+                <select id="status" required>
+                    <option value="proses">Proses</option>
+                    <option value="sudah bayar">Sudah Bayar</option>
+                </select>
+            </div>
+            
+            <button onclick="hitungPembelian()">
+                <i class="fas fa-calculator"></i> Hitung Total Pembelian
+            </button>
+            
+            <div id="output" class="result">
+                <!-- Hasil akan muncul di sini -->
+            </div>
+        </div>
+        
+        <div class="illustration">
+            <img src="https://cdn.dribbble.com/users/5107895/screenshots/14532312/media/a7e6c2e9333d0989e3a54c95dd8321d7.gif" alt="Online Shopping Illustration">
+        </div>
+    </div>
+
+    <script>
+        function hitungPembelian() {
+            let nama = document.getElementById("namaBarang").value;
+            let kode = document.getElementById("kodeBarang").value;
+            let kategori = document.getElementById("kategori").value;
+            let harga = parseInt(document.getElementById("hargaBarang").value);
+            let jumlah = parseInt(document.getElementById("jumlahBarang").value);
+            let status = document.getElementById("status").value;
+
+            // Validasi input
+            if (!nama || !kode || !kategori || isNaN(harga) || isNaN(jumlah)) {
+                alert("Harap lengkapi semua field dengan benar!");
+                return;
+            }
+
+            // Hitung diskon
+            let diskon = 0;
+            if (harga >= 10000000) {
+                diskon = 500000 * jumlah;
+            } else if (harga >= 5000000) {
+                diskon = 200000 * jumlah;
+            }
+
+            let totalHarga = (harga * jumlah) - diskon;
+
+            let statusClass = status === "proses" ? "status-proses" : "status-bayar";
+            let statusIcon = status === "proses" ? "fas fa-spinner" : "fas fa-check-circle";
+
+            document.getElementById("output").innerHTML = `
+                <h3><i class="fas fa-receipt"></i> Ringkasan Pembelian</h3>
+                <p><strong>Nama Barang:</strong> <span>${nama}</span></p>
+                <p><strong>Kode Barang:</strong> <span>${kode}</span></p>
+                <p><strong>Kategori:</strong> <span>${kategori}</span></p>
+                <p><strong>Harga Satuan:</strong> <span>Rp ${harga.toLocaleString('id-ID')}</span></p>
+                <p><strong>Jumlah:</strong> <span>${jumlah} item</span></p>
+                <p><strong>Subtotal:</strong> <span>Rp ${(harga * jumlah).toLocaleString('id-ID')}</span></p>
+                <p><strong>Diskon:</strong> <span class="price-highlight">- Rp ${diskon.toLocaleString('id-ID')}</span></p>
+                <p><strong>Total Pembayaran:</strong> <span class="price-highlight">Rp ${totalHarga.toLocaleString('id-ID')}</span></p>
+                <p><strong>Status:</strong> <span class="${statusClass}"><i class="${statusIcon}"></i> ${status}</span></p>
+            `;
+
+            // Show result with animation
+            document.getElementById("output").classList.add('show');
+            
+            // Scroll to result
+            document.getElementById("output").scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Add input validation feedback
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('input', function() {
+                if (this.checkValidity()) {
+                    this.style.borderColor = '#51cf66';
+                } else {
+                    this.style.borderColor = '#ff6b6b';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

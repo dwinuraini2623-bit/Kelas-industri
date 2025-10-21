@@ -1,0 +1,40 @@
+Pertemuan-1 (latihan1.hml)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan 1 - variable Javascript</title>
+</head>
+<body>
+    <h1 id="myBiodata"></h1>
+    
+    <script>
+
+        //Nilai const (assignment) tetap atau utuh.
+        //Pakai deklarasi & inisialisasi const karna nama dan ttl bersifat tetap.
+        const namaLengkap = "Dwi Nuraini"
+        const tempat_tanggal_lahir = "Jakarta, 23 Maret 2009" //variabel underline
+
+        //Nilai let (assignment) dapat berubah.
+        //Pakai deklarasi & inisialisasi let karna isi nilai (assignment) dapat berubah.
+        let umur = 16
+        let kontribusi = "Kerjasama tim"
+        let kemampuan = "HTML dan UI/UX Dasar"
+        let citaCita = "yang mendalami dunia IT" //variabel camelcase
+
+        document.getElementById('myBiodata').innerHTML = 
+        //Gunakan tag span untuk mewarnai style teks.
+        //Jangan lupa pakai style="color:(warna apa?)" supaya tidak eror.
+        //Kenapa pakai kutip ("") di span style? Karena kutip ('') sudah dipakai. Kalau double jadi eror.
+        'Perkenalkan nama saya <span style="color:red">' + namaLengkap + "</span>" + 
+        ' umur saya <span style="color:red">' + umur + "</span>" + 
+        ' tahun Saya lahir di <span style="color:red">' + tempat_tanggal_lahir + "</span>" + 
+        ' Saya dapat <span style="color:red">' + kontribusi + "</span>" + 
+        ' Saya mempunyai kemampuan <span style="color:red">' + kemampuan + "</span>" + 
+        ' Saya mempunyai impian menjadi seorang <span style="color:red">' + citaCita + "</span>" ;
+    </script>
+
+</body>
+</html>
